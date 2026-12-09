@@ -33,8 +33,12 @@ supabase/migrations/  SQL schema, workflow functions, RLS, storage
 supabase/tests/       Migration tests (PGlite)
 legacy/server-mongo/  Original MongoDB API (reference only)
 legacy/client-js/     Original JS client (talks to the legacy API)
-docs/                 Audit, setup, API
+docs/                 Audit, setup, API, deployment
 ```
+
+## Deployment
+
+Supabase for the database, Railway for the API and Vercel for the client. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Getting started (new stack)
 
