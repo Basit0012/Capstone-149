@@ -38,7 +38,7 @@ docs/                 Audit, setup, API, deployment
 
 ## Deployment
 
-Supabase for the database, Railway for the API and Vercel for the client. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Supabase for the database, Render (free plan) for the API and Vercel for the client. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Getting started (new stack)
 

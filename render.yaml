@@ -1,0 +1,50 @@
+# Render Blueprint for the MetriVerify API (server/).
+# Render -> New -> Blueprint -> pick this repository. Values marked
+# `sync: false` are secrets: Render asks for them when the Blueprint is created.
+# See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: metriverify-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    # NODE_ENV=production would make `npm ci` skip devDependencies (TypeScript),
+    # so include them explicitly for the build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - server/**
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        value: https://rxuymwrkductwpxcwojf.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: HMAC_ACTIVE_KEY_ID
+        value: k1
+      - key: HMAC_KEYS_JSON
+        sync: false
+      - key: CERTIFICATE_VALIDITY_MONTHS
+        value: "12"
+      - key: JOBS_ENABLED
+        value: "true"
+      - key: JOB_DAILY_TIME_IST
+        value: "06:00"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CHATBOT_LLM
+        value: "off"
+      # Replaced with the Vercel address once the client is deployed.
+      - key: CLIENT_ORIGINS
+        value: http://localhost:5173
+      - key: PUBLIC_VERIFY_BASE_URL
+        value: http://localhost:5173
