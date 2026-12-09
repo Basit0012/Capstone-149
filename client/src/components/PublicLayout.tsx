@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { useAuth } from '@/auth/AuthProvider';
 import { Button } from './ui/button';
 import { ChatbotWidget } from './ChatbotWidget';
 import { Logo } from './Logo';
+import { Spinner } from './ui/feedback';
 
 export function PublicLayout() {
   const { session } = useAuth();
@@ -28,7 +30,9 @@ export function PublicLayout() {
         </div>
       </header>
       <main id="main" className="flex-1">
-        <Outlet />
+        <Suspense fallback={<Spinner />}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-ink-3 sm:px-8">

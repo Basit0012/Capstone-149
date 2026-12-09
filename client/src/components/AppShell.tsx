@@ -18,7 +18,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router';
 import { isApprover, useProfile, useAuth } from '@/auth/AuthProvider';
 import { api } from '@/lib/api';
@@ -26,6 +26,7 @@ import { cn } from '@/lib/cn';
 import { ROLE_LABEL } from '@/lib/format';
 import type { Profile } from '@/lib/types';
 import { ChatbotWidget } from './ChatbotWidget';
+import { Spinner } from './ui/feedback';
 import { Logo } from './Logo';
 
 type NavItem = { to: string; label: string; icon: LucideIcon; badge?: number };
@@ -200,7 +201,9 @@ export function AppShell() {
           <UserMenu profile={profile} />
         </header>
         <main id="main" className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
-          <Outlet />
+          <Suspense fallback={<Spinner />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
       <ChatbotWidget />
