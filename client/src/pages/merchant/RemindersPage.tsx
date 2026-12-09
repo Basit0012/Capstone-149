@@ -72,7 +72,7 @@ export function RemindersPage() {
             <ul className="divide-y divide-line">
               {q.data.data.map((r) => (
                 <li key={r.id} className={cn('flex flex-wrap items-start gap-4 px-5 py-4', !r.readAt && 'bg-brand-soft/30')}>
-                  <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', r.readAt ? 'bg-transparent' : 'bg-brand')} aria-label={r.readAt ? undefined : 'Unread'} />
+                  <span className={cn('mt-1.5 size-2 shrink-0 rounded-full', r.readAt ? 'bg-transparent' : 'bg-brand-solid')} aria-label={r.readAt ? undefined : 'Unread'} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-medium">{MILESTONE[r.type]}</p>

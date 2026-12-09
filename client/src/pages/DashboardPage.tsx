@@ -48,14 +48,21 @@ function StatTile({ tile }: { tile: Tile }) {
   const q = useQuery({ queryKey: ['dashboard', tile.label], queryFn: tile.query });
   const Icon = tile.icon;
   return (
-    <Link to={tile.to} className="group rounded-card border border-line bg-surface p-5 shadow-card transition-colors hover:border-brand/40">
-      <div className="flex items-center justify-between text-ink-3">
-        <span className="text-sm">{tile.label}</span>
-        <Icon className="size-4" aria-hidden />
+    <Link
+      to={tile.to}
+      className="group relative overflow-hidden rounded-card border border-line bg-surface p-4 shadow-card transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-pop"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[13px] font-medium text-ink-3">{tile.label}</span>
+        <span className="grid size-7 place-items-center rounded-md border border-line bg-subtle text-ink-3 transition-colors group-hover:text-brand">
+          <Icon className="size-3.5" aria-hidden />
+        </span>
       </div>
-      <p className="mt-3 text-3xl font-semibold tabular-nums tracking-tight">{q.isPending ? '–' : q.isError ? '!' : q.data}</p>
-      <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand opacity-0 transition-opacity group-hover:opacity-100">
-        View <ArrowRight className="size-3" />
+      <p className="mt-4 text-[28px] leading-none font-semibold tabular-nums tracking-tight">
+        {q.isPending ? <span className="inline-block h-7 w-10 animate-pulse rounded-md bg-subtle align-middle" /> : q.isError ? '!' : q.data}
+      </p>
+      <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-ink-3 transition-colors group-hover:text-brand">
+        View all <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
       </span>
     </Link>
   );
@@ -83,7 +90,7 @@ function RecentApplications({ title, query, empty }: { title: string; query: Rec
         <ul className="divide-y divide-line">
           {q.data.data.map((a) => (
             <li key={a.id}>
-              <Link to={`/applications/${a.id}`} className="flex items-center justify-between gap-4 px-5 py-3 hover:bg-canvas/60">
+              <Link to={`/applications/${a.id}`} className="flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-subtle/60">
                 <div className="min-w-0">
                   <p className="font-mono text-sm font-medium">{a.applicationNumber}</p>
                   <p className="truncate text-xs text-ink-3">{instrumentLabel(a.instrument)}</p>
@@ -110,7 +117,7 @@ function LabQueue() {
         <ul className="divide-y divide-line">
           {q.data.data.map((l) => (
             <li key={l.id}>
-              <Link to={`/lab-assignments/${l.id}`} className="flex justify-between px-5 py-3 text-sm hover:bg-canvas/60">
+              <Link to={`/lab-assignments/${l.id}`} className="flex justify-between px-5 py-3 text-sm transition-colors hover:bg-subtle/60">
                 <span className="font-mono">{l.application?.applicationNumber}</span>
                 <span className="text-ink-3">{instrumentLabel(l.instrument)}</span>
               </Link>
@@ -136,7 +143,7 @@ function ExpiringCertificates() {
       <ul className="divide-y divide-line">
         {q.data.data.map((c) => (
           <li key={c.id}>
-            <Link to={`/certificates/${c.id}`} className="flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-canvas/60">
+            <Link to={`/certificates/${c.id}`} className="flex items-center justify-between gap-3 px-5 py-3 text-sm transition-colors hover:bg-subtle/60">
               <span className="font-mono">{c.certificateNumber}</span>
               <span className="text-ink-3">expires {formatDate(c.expiryDate)}</span>
             </Link>
@@ -164,12 +171,12 @@ export function DashboardPage() {
           )
         }
       />
-      <div className={`grid gap-4 sm:grid-cols-2 ${tiles.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+      <div className={`grid gap-3 sm:grid-cols-2 ${tiles.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
         {tiles.map((t) => (
           <StatTile key={t.label} tile={t} />
         ))}
       </div>
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
         {profile.role === 'merchant' && (
           <>
             <RecentApplications title="Recent applications" query={{}} empty="No applications yet. Register an instrument to apply." />

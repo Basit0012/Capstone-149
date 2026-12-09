@@ -3,10 +3,10 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from '@/lib/cn';
 
 const control =
-  'w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-3 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-subtle disabled:text-ink-3 aria-[invalid=true]:border-bad aria-[invalid=true]:ring-bad/15';
+  'w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink shadow-card placeholder:text-ink-3/80 transition-[border-color,box-shadow] hover:border-line-strong focus:border-brand focus:outline-none focus:ring-[3px] focus:ring-brand/20 disabled:bg-subtle disabled:text-ink-3 aria-[invalid=true]:border-bad aria-[invalid=true]:ring-bad/15';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...props }, ref) => (
-  <input ref={ref} className={cn(control, 'h-10', className)} {...props} />
+  <input ref={ref} className={cn(control, 'h-9', className)} {...props} />
 ));
 Input.displayName = 'Input';
 
@@ -16,12 +16,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 Textarea.displayName = 'Textarea';
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(({ className, ...props }, ref) => (
-  <select ref={ref} className={cn(control, 'h-10 pr-8', className)} {...props} />
+  <select ref={ref} className={cn(control, 'h-9 pr-8', className)} {...props} />
 ));
 Select.displayName = 'Select';
 
 export function Label({ className, ...props }: LabelPrimitive.LabelProps) {
-  return <LabelPrimitive.Root className={cn('text-sm font-medium text-ink', className)} {...props} />;
+  return <LabelPrimitive.Root className={cn('text-[13px] font-medium text-ink', className)} {...props} />;
 }
 
 type FieldProps = {

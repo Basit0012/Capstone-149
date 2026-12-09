@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 import { statusLabel, statusTone, type Tone } from '@/lib/format';
 
 const tones: Record<Tone, string> = {
-  neutral: 'bg-subtle text-ink-2 ring-line-strong',
+  neutral: 'bg-subtle text-ink-2 ring-line',
   info: 'bg-info-soft text-info ring-info/20',
   success: 'bg-ok-soft text-ok ring-ok/20',
   warning: 'bg-warn-soft text-warn ring-warn/25',
@@ -15,7 +15,7 @@ export function Badge({ tone = 'neutral', children, className }: { tone?: Tone; 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset',
         tones[tone],
         className
       )}

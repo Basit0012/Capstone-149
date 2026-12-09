@@ -15,7 +15,7 @@ const alertIcon = { info: Info, success: CheckCircle2, warning: AlertTriangle, d
 export function Alert({ tone = 'info', title, children, className }: { tone?: AlertTone; title?: ReactNode; children?: ReactNode; className?: string }) {
   const Icon = alertIcon[tone];
   return (
-    <div role={tone === 'danger' ? 'alert' : 'status'} className={cn('flex gap-3 rounded-lg border px-4 py-3 text-sm', alertStyle[tone], className)}>
+    <div role={tone === 'danger' ? 'alert' : 'status'} className={cn('flex gap-3 rounded-lg border px-3.5 py-3 text-sm', alertStyle[tone], className)}>
       <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
       <div className="min-w-0 space-y-1">
         {title && <p className="font-semibold">{title}</p>}
@@ -58,11 +58,11 @@ export function EmptyState({ icon: Icon, title, children, action }: { icon?: Com
   return (
     <div className="flex flex-col items-center px-6 py-14 text-center">
       {Icon && (
-        <div className="mb-3 grid size-11 place-items-center rounded-full bg-subtle text-ink-3">
+        <div className="mb-3 grid size-10 place-items-center rounded-xl border border-line bg-surface text-ink-3 shadow-card">
           <Icon className="size-5" />
         </div>
       )}
-      <p className="font-medium text-ink">{title}</p>
+      <p className="text-sm font-medium text-ink">{title}</p>
       {children && <div className="mt-1 max-w-sm text-sm text-ink-3">{children}</div>}
       {action && <div className="mt-4">{action}</div>}
     </div>

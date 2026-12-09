@@ -11,14 +11,14 @@ import { formatDate, formatDateTime, instrumentTypeLabel, VERIFY_RESULT_LABEL } 
 import type { PublicVerification, VerifyResult } from '@/lib/types';
 import { VerifyForm } from './VerifyForm';
 
-const look: Record<VerifyResult, { icon: LucideIcon; box: string; text: string }> = {
-  VALID: { icon: CheckCircle2, box: 'bg-ok-soft border-ok/25', text: 'text-ok' },
-  EXPIRING_SOON: { icon: Clock, box: 'bg-warn-soft border-warn/25', text: 'text-warn' },
-  EXPIRED: { icon: AlertOctagon, box: 'bg-bad-soft border-bad/25', text: 'text-bad' },
-  REVOKED: { icon: ShieldX, box: 'bg-bad-soft border-bad/25', text: 'text-bad' },
-  SUPERSEDED: { icon: HelpCircle, box: 'bg-subtle border-line-strong', text: 'text-ink-2' },
-  NOT_FOUND: { icon: HelpCircle, box: 'bg-subtle border-line-strong', text: 'text-ink-2' },
-  INVALID: { icon: ShieldX, box: 'bg-bad-soft border-bad/25', text: 'text-bad' },
+const look: Record<VerifyResult, { icon: LucideIcon; box: string; text: string; chip: string }> = {
+  VALID: { icon: CheckCircle2, box: 'bg-ok-soft border-ok/25', text: 'text-ok', chip: 'bg-ok text-white dark:text-black' },
+  EXPIRING_SOON: { icon: Clock, box: 'bg-warn-soft border-warn/30', text: 'text-warn', chip: 'bg-warn text-white dark:text-black' },
+  EXPIRED: { icon: AlertOctagon, box: 'bg-bad-soft border-bad/25', text: 'text-bad', chip: 'bg-bad text-white dark:text-black' },
+  REVOKED: { icon: ShieldX, box: 'bg-bad-soft border-bad/25', text: 'text-bad', chip: 'bg-bad text-white dark:text-black' },
+  SUPERSEDED: { icon: HelpCircle, box: 'bg-subtle border-line-strong', text: 'text-ink-2', chip: 'bg-ink-3 text-white dark:text-black' },
+  NOT_FOUND: { icon: HelpCircle, box: 'bg-subtle border-line-strong', text: 'text-ink-2', chip: 'bg-ink-3 text-white dark:text-black' },
+  INVALID: { icon: ShieldX, box: 'bg-bad-soft border-bad/25', text: 'text-bad', chip: 'bg-bad text-white dark:text-black' },
 };
 
 export function VerifyPage() {
@@ -38,9 +38,10 @@ export function VerifyPage() {
   });
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <h1 className="text-3xl font-semibold tracking-tight">Verify a certificate</h1>
-      <p className="mt-2 text-ink-2">
+    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-8">
+      <p className="text-[13px] font-medium text-brand">Public register</p>
+      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Verify a certificate</h1>
+      <p className="mt-3 text-ink-2">
         The result is checked live against the MetriVerify register and the certificate’s digital signature.
       </p>
 
@@ -50,8 +51,8 @@ export function VerifyPage() {
         {check.data && <Result data={check.data} />}
 
         <Card className="p-6">
-          <h2 className="mb-1 font-semibold">{ready ? 'Check another certificate' : 'Enter the certificate details'}</h2>
-          <p className="mb-4 text-sm text-ink-3">
+          <h2 className="mb-1 font-semibold tracking-tight">{ready ? 'Check another certificate' : 'Enter the certificate details'}</h2>
+          <p className="mb-5 text-[13px] text-ink-3">
             Both numbers are needed, so certificates cannot be looked up by number alone. Scanning the QR code fills them in for you.
           </p>
           <VerifyForm compact defaults={{ certificateNumber: certificateNumber ?? '' }} />
@@ -66,11 +67,13 @@ function Result({ data }: { data: PublicVerification }) {
   const Icon = l.icon;
   const c = data.certificate;
   return (
-    <section aria-live="polite" aria-label="Verification result" className={cn('overflow-hidden rounded-card border', l.box)}>
-      <div className="flex items-start gap-4 px-6 py-5">
-        <Icon className={cn('mt-0.5 size-8 shrink-0', l.text)} aria-hidden />
+    <section aria-live="polite" aria-label="Verification result" className={cn('overflow-hidden rounded-2xl border shadow-card', l.box)}>
+      <div className="flex items-start gap-4 px-6 py-6">
+        <span className={cn('grid size-12 shrink-0 place-items-center rounded-xl', l.chip)}>
+          <Icon className="size-6" aria-hidden />
+        </span>
         <div>
-          <p className={cn('text-xl font-semibold', l.text)} data-testid="verify-result">
+          <p className={cn('text-2xl font-semibold tracking-tight', l.text)} data-testid="verify-result">
             {VERIFY_RESULT_LABEL[data.result]}
           </p>
           <p className="mt-1 text-sm text-ink-2">{data.message}</p>
@@ -78,7 +81,7 @@ function Result({ data }: { data: PublicVerification }) {
         </div>
       </div>
       {c && (
-        <div className="border-t border-black/5 bg-surface px-6 py-5">
+        <div className="border-t border-line bg-surface px-6 py-5">
           <DetailList
             items={[
               ['Certificate number', <span className="font-mono">{c.certificateNumber}</span>],
@@ -104,7 +107,7 @@ function Result({ data }: { data: PublicVerification }) {
         </div>
       )}
       {!c && (
-        <div className="border-t border-black/5 bg-surface px-6 py-4 text-sm text-ink-2">
+        <div className="border-t border-line bg-surface px-6 py-4 text-sm text-ink-2">
           Do not rely on this certificate. Check the numbers for typing mistakes, or scan the QR code on the original.
           <div className="mt-3">
             <Button asChild variant="secondary" size="sm">

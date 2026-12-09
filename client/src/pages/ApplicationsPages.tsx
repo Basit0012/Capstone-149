@@ -178,7 +178,7 @@ function AssignDialog({ app, role, open, onOpenChange }: { app: ApplicationDetai
         <fieldset className="space-y-2">
           <legend className="sr-only">{title}</legend>
           {people.data?.map((p) => (
-            <label key={p.id} className={cn('flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5', selected === p.id ? 'border-brand bg-brand-soft/50' : 'border-line hover:bg-canvas')}>
+            <label key={p.id} className={cn('flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5', selected === p.id ? 'border-brand bg-brand-soft/50' : 'border-line hover:bg-subtle')}>
               <input type="radio" name="assignee" value={p.id} checked={selected === p.id} onChange={() => setSelected(p.id)} className="accent-brand" />
               <span className="flex-1">
                 <span className="block text-sm font-medium">{p.fullName}</span>

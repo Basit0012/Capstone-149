@@ -353,7 +353,7 @@ export function InstrumentDetailPage() {
             <ul className="divide-y divide-line">
               {i.applications.map((a) => (
                 <li key={a.id}>
-                  <Link to={`/applications/${a.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-canvas/60">
+                  <Link to={`/applications/${a.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-subtle/60">
                     <div>
                       <p className="font-mono text-sm">{a.applicationNumber}</p>
                       <p className="text-xs text-ink-3">

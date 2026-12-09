@@ -25,6 +25,7 @@ import { api } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { ROLE_LABEL } from '@/lib/format';
 import type { Profile } from '@/lib/types';
+import { ThemeToggle } from '@/lib/theme';
 import { ChatbotWidget } from './ChatbotWidget';
 import { Spinner } from './ui/feedback';
 import { Logo } from './Logo';
@@ -75,10 +76,10 @@ function navFor(p: Profile, unread: number): NavItem[][] {
 
 function SideNav({ groups, onNavigate }: { groups: NavItem[][]; onNavigate?: () => void }) {
   return (
-    <nav aria-label="Main" className="space-y-6">
+    <nav aria-label="Main" className="space-y-5">
       {groups.map((items, gi) => (
-        <ul key={gi} className="space-y-0.5">
-          {gi > 0 && <li className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-ink-3">Administration</li>}
+        <ul key={gi} className="space-y-px">
+          <li className="px-2.5 pb-1.5 text-[11px] font-medium text-ink-3">{gi > 0 ? 'Administration' : 'Workspace'}</li>
           {items.map(({ to, label, icon: Icon, badge }) => (
             <li key={to}>
               <NavLink
@@ -86,15 +87,17 @@ function SideNav({ groups, onNavigate }: { groups: NavItem[][]; onNavigate?: () 
                 onClick={onNavigate}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    isActive ? 'bg-brand-soft text-brand-ink' : 'text-ink-2 hover:bg-subtle hover:text-ink'
+                    'group flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-colors',
+                    isActive
+                      ? 'bg-subtle text-ink shadow-[inset_0_0_0_1px_var(--color-line)] [&>svg]:text-brand'
+                      : 'text-ink-2 hover:bg-subtle/70 hover:text-ink [&>svg]:text-ink-3'
                   )
                 }
               >
-                <Icon className="size-4 shrink-0" aria-hidden />
-                <span className="flex-1">{label}</span>
+                <Icon className="size-4 shrink-0 transition-colors" aria-hidden />
+                <span className="flex-1 truncate">{label}</span>
                 {!!badge && (
-                  <span className="rounded-full bg-brand px-1.5 text-[11px] font-semibold text-white" aria-label={`${badge} unread`}>
+                  <span className="min-w-5 rounded-md bg-brand-solid px-1.5 text-center text-[11px] leading-5 font-semibold text-white" aria-label={`${badge} unread`}>
                     {badge}
                   </span>
                 )}
@@ -112,13 +115,13 @@ function UserMenu({ profile }: { profile: Profile }) {
   const navigate = useNavigate();
   return (
     <Dropdown.Root>
-      <Dropdown.Trigger className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-subtle" aria-label="Account menu">
-        <span className="grid size-8 place-items-center rounded-full bg-brand-soft text-sm font-semibold text-brand-ink">
+      <Dropdown.Trigger className="flex items-center gap-2 rounded-lg py-1 pr-2 pl-1 text-left transition-colors hover:bg-subtle data-[state=open]:bg-subtle" aria-label="Account menu">
+        <span className="grid size-7 place-items-center rounded-full bg-linear-to-br from-indigo-500 to-violet-500 text-xs font-semibold text-white">
           {(profile.fullName || profile.email).charAt(0).toUpperCase()}
         </span>
         <span className="hidden min-w-0 sm:block">
-          <span className="block max-w-40 truncate text-sm font-medium">{profile.fullName || profile.email}</span>
-          <span className="block text-xs text-ink-3">
+          <span className="block max-w-40 truncate text-[13px] leading-tight font-medium">{profile.fullName || profile.email}</span>
+          <span className="block text-[11px] text-ink-3">
             {ROLE_LABEL[profile.role]}
             {isApprover(profile) && ' · Approver'}
           </span>
@@ -156,41 +159,45 @@ export function AppShell() {
   const groups = navFor(profile, reminders.data?.unreadCount ?? 0);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[15.5rem_1fr]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
         Skip to content
       </a>
-      <aside className="hidden border-r border-line bg-surface lg:flex lg:flex-col">
-        <div className="flex h-16 items-center px-5">
+      <aside className="hidden border-r border-line bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
+        <div className="flex h-14 items-center border-b border-line px-4">
           <Logo to="/dashboard" />
         </div>
-        <div className="flex-1 overflow-y-auto px-3 py-4">
+        <div className="flex-1 overflow-y-auto px-2.5 py-4">
           <SideNav groups={groups} />
         </div>
-        <div className="border-t border-line px-5 py-3 text-xs text-ink-3">
-          <a href="/verify" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
+        <div className="space-y-3 border-t border-line p-3">
+          <a href="/verify" target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-ink-3 transition-colors hover:bg-subtle hover:text-ink">
             <Gauge className="size-3.5" /> Public verification page
           </a>
+          <ThemeToggle className="w-full justify-between [&>button]:flex-1" />
         </div>
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="absolute inset-0 bg-ink/40" onClick={() => setMobileOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-72 bg-surface p-4 shadow-pop">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
+          <div className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-line bg-surface p-3 shadow-pop">
             <div className="mb-4 flex items-center justify-between">
               <Logo to="/dashboard" />
               <button className="rounded-md p-1.5 hover:bg-subtle" onClick={() => setMobileOpen(false)} aria-label="Close menu">
                 <X className="size-5" />
               </button>
             </div>
-            <SideNav groups={groups} onNavigate={() => setMobileOpen(false)} />
+            <div className="flex-1 overflow-y-auto">
+              <SideNav groups={groups} onNavigate={() => setMobileOpen(false)} />
+            </div>
+            <ThemeToggle className="mt-3 w-full [&>button]:flex-1" />
           </div>
         </div>
       )}
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-canvas/90 px-4 backdrop-blur sm:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-canvas/80 px-4 backdrop-blur-md sm:px-8">
           <div className="flex items-center gap-2 lg:hidden">
             <button className="rounded-md p-1.5 hover:bg-subtle" onClick={() => setMobileOpen(true)} aria-label="Open menu">
               <Menu className="size-5" />
@@ -200,7 +207,7 @@ export function AppShell() {
           <div className="hidden lg:block" />
           <UserMenu profile={profile} />
         </header>
-        <main id="main" className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
+        <main id="main" className="mx-auto max-w-6xl px-4 py-7 sm:px-8">
           <Suspense fallback={<Spinner />}>
             <Outlet />
           </Suspense>

@@ -11,13 +11,13 @@ export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>)
   );
 }
 export function Th({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
-  return <th scope="col" className={cn('border-b border-line bg-canvas/70 px-4 py-2.5 text-xs font-medium uppercase tracking-wide text-ink-3', className)} {...props} />;
+  return <th scope="col" className={cn('h-9 border-b border-line bg-subtle/60 px-4 text-xs font-medium whitespace-nowrap text-ink-3', className)} {...props} />;
 }
 export function Td({ className, ...props }: TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn('border-b border-line px-4 py-3 align-middle', className)} {...props} />;
+  return <td className={cn('border-b border-line px-4 py-2.5 align-middle', className)} {...props} />;
 }
 export function Tr({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn('last:[&>td]:border-b-0 hover:bg-canvas/60', className)} {...props} />;
+  return <tr className={cn('transition-colors last:[&>td]:border-b-0 hover:bg-subtle/60', className)} {...props} />;
 }
 
 export function Pagination({ page, pageSize, total, onPage }: { page: number; pageSize: number; total: number; onPage: (p: number) => void }) {

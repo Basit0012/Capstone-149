@@ -71,7 +71,7 @@ export function ChatbotWidget() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-sm font-medium text-white shadow-pop hover:bg-ink/90"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-brand-solid px-4 py-2.5 text-sm font-medium text-white shadow-pop hover:bg-brand-solid-hover"
         >
           <MessageCircleQuestion className="size-4" aria-hidden />
           Help
@@ -100,7 +100,7 @@ export function ChatbotWidget() {
             )}
             {turns.map((t) =>
               t.from === 'user' ? (
-                <p key={t.id} className="ml-8 rounded-2xl rounded-br-sm bg-brand px-3 py-2 text-sm text-white">
+                <p key={t.id} className="ml-8 rounded-2xl rounded-br-sm bg-brand-solid px-3 py-2 text-sm text-white">
                   {t.text}
                 </p>
               ) : t.from === 'error' ? (
@@ -171,12 +171,12 @@ export function ChatbotWidget() {
               maxLength={MAX}
               placeholder="Ask a question"
               autoComplete="off"
-              className="h-10 flex-1 rounded-lg border border-line-strong px-3 text-sm focus:border-brand focus:outline-none"
+              className="h-9 flex-1 rounded-lg border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-3 focus:border-brand focus:ring-[3px] focus:ring-brand/20 focus:outline-none"
             />
             <button
               type="submit"
               disabled={!input.trim() || ask.isPending}
-              className={cn('grid size-10 place-items-center rounded-lg bg-brand text-white disabled:opacity-40')}
+              className={cn('grid size-9 place-items-center rounded-lg bg-brand-solid text-white hover:bg-brand-solid-hover disabled:opacity-40')}
               aria-label="Send"
             >
               <SendHorizontal className="size-4" />

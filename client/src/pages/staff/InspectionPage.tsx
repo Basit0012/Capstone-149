@@ -267,7 +267,7 @@ export function InspectionPage() {
                     key={r}
                     className={cn(
                       'flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium',
-                      form.watch('result') === r ? (r === 'PASS' ? 'border-ok bg-ok-soft text-ok' : 'border-bad bg-bad-soft text-bad') : 'border-line-strong hover:bg-canvas'
+                      form.watch('result') === r ? (r === 'PASS' ? 'border-ok bg-ok-soft text-ok' : 'border-bad bg-bad-soft text-bad') : 'border-line-strong hover:bg-subtle'
                     )}
                   >
                     <input type="radio" value={r} {...form.register('result')} className="sr-only" />
@@ -300,7 +300,7 @@ export function InspectionPage() {
                             : a === 'fail'
                               ? 'border-bad bg-bad-soft text-bad'
                               : 'border-ink-3 bg-subtle text-ink'
-                          : 'border-line-strong text-ink-2 hover:bg-canvas'
+                          : 'border-line-strong text-ink-2 hover:bg-subtle'
                       )}
                     >
                       <input type="radio" value={a} {...form.register(`checklist.${c.key}`)} className="sr-only" aria-label={`${c.label}: ${ANSWER_LABEL[a]}`} />

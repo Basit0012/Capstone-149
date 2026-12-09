@@ -125,14 +125,14 @@ export function ReviewPage() {
               <button
                 disabled={!r.canDecide || r.approveBlockers.length > 0}
                 onClick={() => setChoice('APPROVED')}
-                className={cn('flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium disabled:opacity-40', choice === 'APPROVED' ? 'border-ok bg-ok-soft text-ok' : 'border-line-strong hover:bg-canvas')}
+                className={cn('flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium disabled:opacity-40', choice === 'APPROVED' ? 'border-ok bg-ok-soft text-ok' : 'border-line-strong hover:bg-subtle')}
               >
                 <CheckCircle2 className="size-4" /> Approve
               </button>
               <button
                 disabled={!r.canDecide || !r.canReject}
                 onClick={() => setChoice('REJECTED')}
-                className={cn('flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium disabled:opacity-40', choice === 'REJECTED' ? 'border-bad bg-bad-soft text-bad' : 'border-line-strong hover:bg-canvas')}
+                className={cn('flex items-center justify-center gap-2 rounded-lg border px-3 py-3 text-sm font-medium disabled:opacity-40', choice === 'REJECTED' ? 'border-bad bg-bad-soft text-bad' : 'border-line-strong hover:bg-subtle')}
               >
                 <XCircle className="size-4" /> Reject
               </button>
