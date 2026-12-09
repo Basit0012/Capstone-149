@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-// The API runs separately (server/, port 4000). In development the dev server
+// The API runs separately (backend/, port 4000). In development the dev server
 // proxies /api to it so the browser sees a single origin.
 const apiTarget = process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:4000';
 

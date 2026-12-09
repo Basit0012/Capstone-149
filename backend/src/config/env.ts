@@ -102,7 +102,7 @@ export function parseConfig(source: NodeJS.ProcessEnv): AppConfig {
   const result = envSchema.safeParse(withHmacShorthand(source));
   if (!result.success) {
     const lines = result.error.issues.map((i) => `  - ${i.path.join('.') || 'env'}: ${i.message}`);
-    throw new Error(`Invalid server configuration:\n${lines.join('\n')}\nSee server/.env.example.`);
+    throw new Error(`Invalid server configuration:\n${lines.join('\n')}\nSee backend/.env.example.`);
   }
   const e = result.data;
   return {
@@ -127,7 +127,7 @@ export function parseConfig(source: NodeJS.ProcessEnv): AppConfig {
   };
 }
 
-/** Loads server/.env (if present) into process.env without overriding real env vars. */
+/** Loads backend/.env (if present) into process.env without overriding real env vars. */
 export function loadDotEnv(dir = process.cwd()): void {
   const file = path.join(dir, '.env');
   if (fs.existsSync(file)) {

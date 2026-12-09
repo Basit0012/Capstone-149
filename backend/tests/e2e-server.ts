@@ -1,5 +1,5 @@
 /**
- * API server for the client's Playwright tests (client/e2e).
+ * API server for the client's Playwright tests (frontend/e2e).
  *
  * Runs the real Express app with the in-memory test doubles from
  * tests/helpers, so browser tests exercise real routing, validation, RBAC and

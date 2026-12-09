@@ -185,7 +185,7 @@ answer as a non-existent number. The owner's name and contact details are never
 returned; the business name is shown only if the merchant set one.
 
 The QR code points at `PUBLIC_VERIFY_BASE_URL/verify/<number>?s=<seal>`, a
-client page (`client/src/pages/public/VerifyPage.tsx`) that calls this endpoint.
+client page (`frontend/src/pages/public/VerifyPage.tsx`) that calls this endpoint.
 
 ## Endpoints implemented (Phase 8)
 
@@ -255,7 +255,7 @@ A reply looks like:
 
 How it stays safe:
 
-- **Answers come only from a curated FAQ** (`server/src/modules/chatbot/knowledge.ts`),
+- **Answers come only from a curated FAQ** (`backend/src/modules/chatbot/knowledge.ts`),
   matched by keywords and filtered by role. The FAQ describes how the system
   works and deliberately states no legal limits, fees or penalties.
 - **No record access.** The assistant never reads instruments, applications,
@@ -269,14 +269,14 @@ How it stays safe:
   word a reply. It is told to answer only from those entries or say
   `NO_ANSWER`. Output containing links, emails, record numbers, HTML or more
   than 1200 characters is discarded, and any error, timeout or refusal falls
-  back to the FAQ text. The key stays in `server/.env`.
+  back to the FAQ text. The key stays in `backend/.env`.
 - **Nothing is stored** except optional ratings (`chatbot_feedback`: category,
   FAQ id, comment, and the user id when signed in). Questions are not logged;
   only the matched FAQ id, intent and length are.
 
 ## Client (Phase 10)
 
-The React + TypeScript client in `client/` uses only the endpoints above, with the
+The React + TypeScript client in `frontend/` uses only the endpoints above, with the
 caller's Supabase access token as `Authorization: Bearer`. It never calls Supabase
 tables or RPCs directly; Supabase is used in the browser only for Auth and for
 `uploadToSignedUrl` with the one-time token from

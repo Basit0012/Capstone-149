@@ -340,7 +340,7 @@ export function InspectionPage() {
           </Alert>
         )}
 
-        <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-line bg-canvas px-4 py-3 sm:mx-0 sm:rounded-card sm:border">
+        <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-line bg-canvas py-3 pr-32 pl-4 sm:mx-0 sm:rounded-card sm:border">
           <Button type="button" variant="secondary" loading={save.isPending} onClick={form.handleSubmit((d) => save.mutate(d))}>
             <Save /> Save draft
           </Button>

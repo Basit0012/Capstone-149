@@ -3,7 +3,7 @@ import { test as base, expect, type Browser, type BrowserContext, type Page } fr
 export const API = 'http://localhost:4100';
 const SUPABASE = 'https://e2e.supabase.test';
 
-/** Accounts known to the e2e API (server/tests/helpers/fakes.ts). */
+/** Accounts known to the e2e API (backend/tests/helpers/fakes.ts). */
 export const ACCOUNTS = {
   merchant: 'aaaaaaaa-0000-4000-8000-000000000001',
   admin: 'aaaaaaaa-0000-4000-8000-000000000002',

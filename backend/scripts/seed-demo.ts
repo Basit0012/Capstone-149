@@ -4,7 +4,7 @@
  *   DEMO_PASSWORD="<choose one, 12+ chars>" npm run seed:demo
  *
  * - Safe to re-run: existing demo users are left alone (roles are re-applied).
- * - Uses the service-role key from server/.env; run it only from a trusted machine.
+ * - Uses the service-role key from backend/.env; run it only from a trusted machine.
  * - Never run against a production project.
  */
 import { createClient } from '@supabase/supabase-js';

@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * End-to-end tests: the real client (Vite) against the real Express API
- * running with in-memory test doubles (server/tests/e2e-server.ts).
+ * running with in-memory test doubles (backend/tests/e2e-server.ts).
  * Supabase Auth and Storage calls are answered by route handlers in
  * e2e/fixtures.ts, so no Supabase project or secrets are needed.
  */
@@ -24,7 +24,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     {
-      command: 'npm --prefix ../server run e2e:server',
+      command: 'npm --prefix ../backend run e2e:server',
       url: `${API}/api/v1/health`,
       reuseExistingServer: !process.env.CI,
       env: { E2E_API_PORT: '4100', E2E_CLIENT_URL: CLIENT, NODE_ENV: 'test' },

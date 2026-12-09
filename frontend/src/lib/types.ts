@@ -1,5 +1,5 @@
 /**
- * Response types for /api/v1, mirroring server/src/types/domain.ts.
+ * Response types for /api/v1, mirroring backend/src/types/domain.ts.
  * Keep in sync when the API contract changes (docs/API.md).
  */
 export type UserRole = 'merchant' | 'admin' | 'officer' | 'lab';

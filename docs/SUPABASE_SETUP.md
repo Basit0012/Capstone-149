@@ -38,9 +38,9 @@ Do **not** run `supabase/tests/supabase-stubs.sql` against a real project; it is
 
 | Value | Where | Exposure |
 |---|---|---|
-| Project URL | `client/.env`, `server/.env` | public |
-| Publishable/anon key | `client/.env`, `server/.env` (`SUPABASE_ANON_KEY`) | public (RLS protects data) |
-| Secret/service-role key | `server/.env` only | **never** in client code, git, chat or screenshots |
+| Project URL | `frontend/.env`, `backend/.env` | public |
+| Publishable/anon key | `frontend/.env`, `backend/.env` (`SUPABASE_ANON_KEY`) | public (RLS protects data) |
+| Secret/service-role key | `backend/.env` only | **never** in client code, git, chat or screenshots |
 | JWT verification | server uses the project's JWKS / `auth.getUser` | — |
 
 `.env` files are git-ignored. `.env.example` files will contain placeholder names only (added in Phase 3).

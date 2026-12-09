@@ -1,6 +1,6 @@
 /** Browser configuration. Only public values belong here (see .env.example). */
 function required(name: string, value: string | undefined): string {
-  if (!value) throw new Error(`${name} is not set. Copy client/.env.example to client/.env and fill it in.`);
+  if (!value) throw new Error(`${name} is not set. Copy frontend/.env.example to frontend/.env and fill it in.`);
   return value;
 }
 

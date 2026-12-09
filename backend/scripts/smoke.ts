@@ -3,9 +3,9 @@
  * Exercises the real auth, RLS and database functions that unit tests fake.
  *
  * Prerequisites: migrations applied, `npm run seed:demo` done, API running
- * (`npm run dev:server`). Then, in another terminal:
+ * (`npm run dev:backend`). Then, in another terminal:
  *
- *   npm --prefix server run smoke
+ *   npm --prefix backend run smoke
  *
  * Creates a clearly labelled instrument (serial "SMOKE-…") and application
  * owned by the demo merchant. Never run against production.

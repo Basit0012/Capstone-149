@@ -1,11 +1,64 @@
-node_modules/
+# ---------------------------------------------------------------------------
+# Secrets and private data. Never commit these.
+# ---------------------------------------------------------------------------
+# Environment files hold Supabase secret keys, HMAC signing keys and LLM keys.
 .env
 .env.*
+*.env
 !.env.example
-server/dist/
-client/dist/
-legacy/server-mongo/.cache/
+!**/.env.example
+# The one exception: frontend/.env.production holds only PUBLIC values
+# (Supabase URL, publishable key, API address) that ship to every browser.
+!frontend/.env.production
+
+# Keys, certificates and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+credentials*.json
+service-account*.json
+secrets.json
+
+# Supabase CLI state (holds the linked project ref and local tokens)
 supabase/.temp/
-.DS_Store
-!client/.env.production
+supabase/.branches/
+
+# Hosting CLIs (project links and tokens)
+.vercel/
+.render/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# ---------------------------------------------------------------------------
+# Dependencies and build output
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+build/
 *.tsbuildinfo
+legacy/server-mongo/.cache/
+
+# Test output (Playwright traces can contain screenshots of test sessions)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Logs and debug files
+*.log
+npm-debug.log*
+logs/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json

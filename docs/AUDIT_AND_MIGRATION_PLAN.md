@@ -1,5 +1,7 @@
 # MetriVerify — Repository Audit and Migration Plan (Phase 1)
 
+> Note: the folders were later renamed. `client/` is now `frontend/` and `server/` is now `backend/`. Paths in this historical plan keep their original names.
+
 Date: 2026-12-09 · Baseline: SRS v1.0 (React + TS, Express + TS, Supabase)
 
 ## 1. What exists today
