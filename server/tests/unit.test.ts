@@ -68,6 +68,19 @@ describe('configuration', () => {
     expect(() => parseConfig({ ...TEST_ENV, [key]: value })).toThrow(/Invalid server configuration/);
   });
 
+  it('builds the key set from HMAC_SECRET when HMAC_KEYS_JSON is absent', () => {
+    const { HMAC_KEYS_JSON: _omit, ...rest } = TEST_ENV;
+    const c = parseConfig({ ...rest, HMAC_ACTIVE_KEY_ID: 'k1', HMAC_SECRET: 's'.repeat(43) });
+    expect(c.hmacKeys).toEqual({ k1: 's'.repeat(43) });
+    expect(() => parseConfig({ ...rest, HMAC_SECRET: 'too-short' })).toThrow(/Invalid server configuration/);
+    expect(() => parseConfig(rest)).toThrow(/Invalid server configuration/);
+  });
+
+  it('prefers HMAC_KEYS_JSON over HMAC_SECRET', () => {
+    const c = parseConfig({ ...TEST_ENV, HMAC_SECRET: 'z'.repeat(40) });
+    expect(c.hmacKeys).toEqual(JSON.parse(TEST_ENV.HMAC_KEYS_JSON as string));
+  });
+
   it('never echoes secret values in the error', () => {
     try {
       parseConfig({ ...TEST_ENV, HMAC_KEYS_JSON: '{"k2":"short-secret-value"}' });

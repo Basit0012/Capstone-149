@@ -85,8 +85,21 @@ export type AppConfig = {
   chatbotLlm: { provider: 'anthropic'; apiKey: string; model: string } | null;
 };
 
+/**
+ * HMAC_SECRET is a shorthand for hosts that can generate one random value but
+ * not a JSON document (for example Render's generateValue): it becomes the
+ * secret for HMAC_ACTIVE_KEY_ID. HMAC_KEYS_JSON wins when both are set, and is
+ * still the way to keep old key ids for rotation.
+ */
+function withHmacShorthand(source: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const secret = source.HMAC_SECRET;
+  const keyId = source.HMAC_ACTIVE_KEY_ID;
+  if (source.HMAC_KEYS_JSON || !secret || !keyId) return source;
+  return { ...source, HMAC_KEYS_JSON: JSON.stringify({ [keyId]: secret }) };
+}
+
 export function parseConfig(source: NodeJS.ProcessEnv): AppConfig {
-  const result = envSchema.safeParse(source);
+  const result = envSchema.safeParse(withHmacShorthand(source));
   if (!result.success) {
     const lines = result.error.issues.map((i) => `  - ${i.path.join('.') || 'env'}: ${i.message}`);
     throw new Error(`Invalid server configuration:\n${lines.join('\n')}\nSee server/.env.example.`);
