@@ -48,6 +48,6 @@ services:
         value: "off"
       # Replaced with the Vercel address once the client is deployed.
       - key: CLIENT_ORIGINS
-        value: http://localhost:5173
+        value: https://metriverify-fawn.vercel.app
       - key: PUBLIC_VERIFY_BASE_URL
-        value: http://localhost:5173
+        value: https://metriverify-fawn.vercel.app
