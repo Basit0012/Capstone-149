@@ -1,5 +1,9 @@
 node_modules/
-server/.cache/
-server/.env
+.env
+.env.*
+!.env.example
+server/dist/
 client/dist/
+legacy/server-mongo/.cache/
+supabase/.temp/
 .DS_Store

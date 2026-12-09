@@ -1,15 +1,28 @@
 {
   "name": "metriverify",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "MetriVerify: A Web-Based Verification and Tamper-Evident Certification System for Weighing and Measuring Instruments",
   "scripts": {
-    "install:all": "npm --prefix server install --no-save && npm --prefix client install --no-save",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
     "dev:server": "npm --prefix server run dev",
-    "dev:memory": "npm --prefix server run dev:memory",
     "dev:client": "npm --prefix client run dev",
+    "build:server": "npm --prefix server run build",
     "build:client": "npm --prefix client run build",
-    "test": "npm --prefix server test",
-    "eval": "npm --prefix server run eval"
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "test": "npm --prefix server test && npm run test:db && npm --prefix client test",
+    "test:db": "node --test supabase/tests/db.test.mjs",
+    "test:client": "npm --prefix client test",
+    "test:e2e": "npm --prefix client run e2e",
+    "seed:demo": "npm --prefix server run seed:demo",
+    "smoke": "npm --prefix server run smoke",
+    "legacy:install": "npm --prefix legacy/server-mongo install",
+    "legacy:dev": "npm --prefix legacy/server-mongo run dev:memory",
+    "legacy:test": "npm --prefix legacy/server-mongo test",
+    "legacy:client:install": "npm --prefix legacy/client-js install",
+    "legacy:client": "npm --prefix legacy/client-js run dev"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17"
   }
 }

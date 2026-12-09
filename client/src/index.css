@@ -1,22 +1,64 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/*
+ * MetriVerify design tokens.
+ * One accent (a deep, official teal), warm-neutral surfaces, and status colours
+ * that are only ever used for status. Light theme only for now.
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+
+  --color-canvas: #f6f6f3;
+  --color-surface: #ffffff;
+  --color-subtle: #efefea;
+  --color-line: #e2e1da;
+  --color-line-strong: #cbcac1;
+  --color-ink: #1b1d1c;
+  --color-ink-2: #4a4e4b;
+  --color-ink-3: #74776f;
+
+  --color-brand: #0f5f59;
+  --color-brand-hover: #0b4a45;
+  --color-brand-soft: #e3efed;
+  --color-brand-ink: #0b4a45;
+
+  --color-ok: #166534;
+  --color-ok-soft: #e6f4ea;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf3dc;
+  --color-bad: #a3261f;
+  --color-bad-soft: #fbe9e7;
+  --color-info: #1e4f8a;
+  --color-info-soft: #e7eef8;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(20 20 15 / 0.05), 0 1px 1px rgb(20 20 15 / 0.03);
+  --shadow-pop: 0 10px 30px -10px rgb(20 20 15 / 0.25), 0 2px 6px rgb(20 20 15 / 0.08);
+}
 
 @layer base {
-  body {
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-
-  code,
-  pre,
-  .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  body {
+    @apply bg-canvas text-ink font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
   }
 }
 
-.bg-grid-slate {
-  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

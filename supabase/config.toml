@@ -1,0 +1,10 @@
+# Minimal Supabase CLI config. Used by `supabase link` / `supabase db push`
+# against the hosted project; local Docker services are not required.
+project_id = "metriverify"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
