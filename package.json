@@ -1,0 +1,15 @@
+{
+  "name": "metriverify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MetriVerify: A Web-Based Verification and Tamper-Evident Certification System for Weighing and Measuring Instruments",
+  "scripts": {
+    "install:all": "npm --prefix server install --no-save && npm --prefix client install --no-save",
+    "dev:server": "npm --prefix server run dev",
+    "dev:memory": "npm --prefix server run dev:memory",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "eval": "npm --prefix server run eval"
+  }
+}

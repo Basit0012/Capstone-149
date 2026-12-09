@@ -1,0 +1,5 @@
+node_modules/
+server/.cache/
+server/.env
+client/dist/
+.DS_Store
