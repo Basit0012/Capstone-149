@@ -8,3 +8,4 @@ legacy/server-mongo/.cache/
 supabase/.temp/
 .DS_Store
 !client/.env.production
+*.tsbuildinfo
