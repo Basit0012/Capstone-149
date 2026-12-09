@@ -58,8 +58,8 @@ function StatTile({ tile }: { tile: Tile }) {
           <Icon className="size-3.5" aria-hidden />
         </span>
       </div>
-      <p className="mt-4 text-[28px] leading-none font-semibold tabular-nums tracking-tight">
-        {q.isPending ? <span className="inline-block h-7 w-10 animate-pulse rounded-md bg-subtle align-middle" /> : q.isError ? '!' : q.data}
+      <p className="mt-4 text-[28px] leading-none font-medium tabular-nums">
+        {q.isPending ? <span className="inline-block h-7 w-10 animate-pulse rounded-md bg-subtle align-middle" /> : q.isError ? '—' : q.data}
       </p>
       <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-ink-3 transition-colors group-hover:text-brand">
         View all <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />

@@ -6,7 +6,6 @@ import {
   FileBadge2,
   Fingerprint,
   History,
-  QrCode,
   ScanLine,
   ShieldCheck,
   Store,
@@ -14,6 +13,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Link } from 'react-router';
+import { QrCode } from '@/components/QrCode';
 import { Button } from '@/components/ui/button';
 import { VerifyForm } from './VerifyForm';
 
@@ -33,151 +33,165 @@ const features: Array<{ icon: LucideIcon; title: string; text: string }> = [
   { icon: ShieldCheck, title: 'Private by design', text: 'Public checks need both numbers, so nobody can browse the register by certificate number.' },
 ];
 
-/** Static illustration of a verification result, used in the hero. */
-function ResultPreview() {
+const SAMPLE = {
+  number: 'MV-2026-000123',
+  serial: 'PS300-48217',
+  instrument: 'Platform scale, 300 kg × 50 g',
+  holder: 'Sharma Provision Store, Jaipur',
+  issued: '14 Dec 2026',
+  validUntil: '14 Dec 2027',
+};
+
+/** Embossed brass seal, drawn as one flat ink. */
+function BrassSeal() {
+  const ring = 'VERIFIED · LEGAL METROLOGY · VERIFIED · LEGAL METROLOGY · ';
   return (
-    <div aria-hidden className="pointer-events-none absolute -top-24 -right-5 z-10 hidden w-64 rotate-2 rounded-xl border border-line bg-surface p-4 shadow-pop xl:block">
-      <div className="flex items-center gap-2.5">
-        <span className="grid size-8 place-items-center rounded-lg bg-ok-soft text-ok">
-          <CheckCircle2 className="size-4" />
-        </span>
-        <div>
-          <p className="text-sm font-semibold text-ok">Valid certificate</p>
-          <p className="text-[11px] text-ink-3">Signature verified · just now</p>
+    <svg viewBox="0 0 120 120" className="size-24 -rotate-12 text-[#8a5a12]" aria-hidden>
+      <defs>
+        <path id="mv-seal-ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="#f3e6cb" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="60" cy="60" r="51" fill="none" stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 2.4" />
+      <text fill="currentColor" fontSize="7.4" letterSpacing="1.2" fontFamily="'IBM Plex Mono', monospace" fontWeight={500}>
+        <textPath href="#mv-seal-ring">{ring}</textPath>
+      </text>
+      <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M46 61l9 9 19-20" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The hero moment: a certificate of verification as the customer would scan it. */
+function CertificateSheet() {
+  const rows: Array<[string, string, boolean?]> = [
+    ['Instrument', SAMPLE.instrument],
+    ['Serial number', SAMPLE.serial, true],
+    ['Certificate holder', SAMPLE.holder],
+    ['Issued', SAMPLE.issued],
+    ['Valid until', SAMPLE.validUntil],
+  ];
+  return (
+    <figure aria-label="Example certificate of verification" className="relative mx-auto w-full max-w-[460px]">
+      <div className="relative rounded-xl border border-[#e2d9c6] bg-[#fcfaf5] p-6 text-[#1c1a17] shadow-[0_24px_48px_-24px_rgb(28_26_23/0.35),0_2px_4px_rgb(28_26_23/0.06)] sm:p-8">
+        <div className="flex items-start justify-between gap-4 border-b border-[#e7dfcf] pb-4">
+          <div>
+            <p className="text-xs text-[#6d665c]">Legal Metrology Directorate</p>
+            <p className="mt-1 text-lg font-medium">Certificate of verification</p>
+          </div>
+          <p className="font-mono text-xs text-[#6d665c]">Example</p>
+        </div>
+
+        <p className="mt-5 text-xs text-[#6d665c]">Certificate number</p>
+        <p className="mt-1 font-mono text-2xl font-medium tracking-[0.02em] tabular-nums">{SAMPLE.number}</p>
+
+        <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
+          {rows.map(([k, v, mono]) => (
+            <div key={k} className="contents">
+              <dt className="text-[#6d665c]">{k}</dt>
+              <dd className={mono ? 'font-mono tabular-nums' : ''}>{v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-6 flex items-end justify-between gap-4 border-t border-[#e7dfcf] pt-5">
+          <div className="flex items-center gap-3">
+            <div className="rounded-md border border-[#e7dfcf] bg-white p-1">
+              <QrCode value={`https://metriverify-fawn.vercel.app/verify/${SAMPLE.number}?serial=${SAMPLE.serial}`} size={72} label="QR code on the example certificate" />
+            </div>
+            <p className="max-w-[9rem] text-xs leading-4 text-[#6d665c]">Scan to check the live status</p>
+          </div>
+          <div className="-mr-2 -mb-2 shrink-0 sm:-mr-4 sm:-mb-4">
+            <BrassSeal />
+          </div>
         </div>
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-3 text-[11px]">
-        <div>
-          <dt className="text-ink-3">Certificate</dt>
-          <dd className="font-mono text-ink">MV-2026-000123</dd>
-        </div>
-        <div>
-          <dt className="text-ink-3">Valid until</dt>
-          <dd className="text-ink">14 Dec 2027</dd>
-        </div>
-      </dl>
-    </div>
+
+      <figcaption className="mt-4 flex items-center gap-2 text-sm text-ink-2">
+        <CheckCircle2 className="size-4 text-ok" aria-hidden />
+        <span>
+          <span className="font-medium text-ok">Valid</span> · signature verified · in force until {SAMPLE.validUntil}
+        </span>
+      </figcaption>
+    </figure>
   );
 }
 
 export function HomePage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-line">
-        <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]" />
-        <div className="absolute top-[-12rem] left-1/2 -z-10 h-[28rem] w-[56rem] -translate-x-1/2 rounded-full bg-indigo-500/15 blur-3xl dark:bg-indigo-500/20" />
-
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-16 pb-20 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pt-24 lg:pb-28">
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-8 lg:min-h-[calc(100dvh-57px)] lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-16 lg:py-20">
           <div>
-            <Link
-              to="/verify"
-              className="group mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1 pr-3 pl-1 text-xs font-medium text-ink-2 shadow-card backdrop-blur transition-colors hover:border-line-strong"
-            >
-              <span className="rounded-full bg-brand-soft px-2 py-0.5 text-brand-ink">Live</span>
-              Live QR verification for every certificate
-              <ArrowRight className="size-3 text-ink-3 transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </Link>
-            <h1 className="text-[40px] leading-[1.05] font-semibold tracking-[-0.035em] text-ink sm:text-6xl">
-              Trust the scale.
-              <br />
-              <span className="bg-linear-to-r from-indigo-500 via-violet-500 to-indigo-400 bg-clip-text text-transparent">Check its certificate.</span>
+            <h1 className="max-w-xl text-4xl leading-[1.08] font-medium tracking-[-0.02em] text-ink sm:text-[56px] sm:tracking-[-0.03em]">
+              Check the certificate behind every trade scale
             </h1>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2">
-              MetriVerify issues tamper-evident certificates for weighing and measuring instruments used in trade, and lets anyone
-              check one in seconds.
+            <p className="mt-6 max-w-[36rem] text-lg leading-7 text-ink-2">
+              MetriVerify issues tamper-evident certificates for weighing and measuring instruments used in trade. Anyone can check
+              one in seconds, by scanning its QR code or entering two numbers.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link to="/sign-up">
-                  Register as a merchant <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link to="/sign-in">Sign in</Link>
-              </Button>
+
+            <div className="mt-8 max-w-xl rounded-card border border-line bg-surface p-5 shadow-card">
+              <VerifyForm compact />
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-ink-3">
-              {['Signed QR seals', 'Officer and approver kept separate', 'Full audit log'].map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5 text-brand" aria-hidden />
-                  {t}
-                </li>
-              ))}
-            </ul>
+
+            <Link
+              to="/sign-up"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
+            >
+              Merchant? Register your instruments <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
 
-          <div className="relative xl:mt-16">
-            <div className="rounded-2xl border border-line bg-surface/90 p-1.5 shadow-pop backdrop-blur">
-              <div className="rounded-xl border border-line bg-surface p-6">
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand">
-                    <QrCode className="size-5" />
-                  </div>
-                  <div>
-                    <h2 className="font-semibold tracking-tight">Verify a certificate</h2>
-                    <p className="text-[13px] text-ink-3">Scan the QR code, or enter both numbers below.</p>
-                  </div>
-                </div>
-                <VerifyForm />
-              </div>
-            </div>
-            <ResultPreview />
-          </div>
+          <CertificateSheet />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-24 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-[13px] font-medium text-brand">Why MetriVerify</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight">Certificates you can check, not just file.</h2>
-          <p className="mt-3 text-ink-2">
+          <h2 className="text-3xl leading-tight font-medium tracking-[-0.01em]">Certificates you can check, not just file</h2>
+          <p className="mt-4 text-ink-2">
             Paper certificates are easy to copy and impossible to check at the counter. MetriVerify makes every certificate verifiable,
             from issue to expiry.
           </p>
         </div>
-        <div className="mt-10 grid overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3 [&>*]:bg-surface gap-px">
+        <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="p-6 transition-colors hover:bg-subtle/40">
-              <div className="grid size-9 place-items-center rounded-lg border border-line bg-subtle text-ink-2">
-                <Icon className="size-4" aria-hidden />
+            <li key={title} className="border-t border-line pt-5">
+              <div className="flex items-center gap-2.5">
+                <Icon className="size-[18px] text-ink-3" strokeWidth={1.5} aria-hidden />
+                <h3 className="font-medium">{title}</h3>
               </div>
-              <h3 className="mt-4 text-[15px] font-semibold tracking-tight">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{text}</p>
-            </div>
+              <p className="mt-2 text-sm leading-6 text-ink-2">{text}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="border-y border-line bg-surface/50">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-8">
-          <p className="text-[13px] font-medium text-brand">The process</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight">How verification works</h2>
-          <div className="relative mt-10">
-          <div aria-hidden className="absolute top-5 right-[12%] left-[12%] hidden h-px bg-linear-to-r from-transparent via-line-strong to-transparent lg:block" />
-          <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-8">
+          <h2 className="text-3xl leading-tight font-medium tracking-[-0.01em]">How verification works</h2>
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {steps.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} className="relative">
-                <div className="flex items-center gap-3 lg:flex-col lg:items-start">
-                  <span className="relative grid size-10 place-items-center rounded-xl border border-line bg-surface text-brand shadow-card">
-                    <Icon className="size-[18px]" aria-hidden />
-                  </span>
-                  <span className="text-xs font-medium text-ink-3 lg:mt-3">Step {i + 1}</span>
+              <li key={title}>
+                <div className="flex items-center justify-between border-b border-line pb-3">
+                  <span className="font-mono text-sm text-ink-3 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                  <Icon className="size-[18px] text-ink-3" strokeWidth={1.5} aria-hidden />
                 </div>
-                <h3 className="mt-3 font-semibold tracking-tight">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-3">{text}</p>
+                <h3 className="mt-4 font-medium">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-ink-2">{text}</p>
               </li>
             ))}
           </ol>
-          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-8">
-        <div className="relative isolate overflow-hidden rounded-2xl border border-line bg-surface px-6 py-12 text-center shadow-card sm:px-12">
-          <div className="absolute inset-x-0 -top-24 -z-10 mx-auto h-48 w-2/3 rounded-full bg-violet-500/15 blur-3xl" />
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Get your instruments certified</h2>
-          <p className="mx-auto mt-3 max-w-lg text-ink-2">Register once, apply online and track every step, from inspection to a certificate your customers can check.</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+      <section className="mx-auto max-w-6xl px-4 py-24 sm:px-8">
+        <div className="flex flex-col gap-8 rounded-card border border-line bg-surface p-8 shadow-card sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <h2 className="text-2xl leading-tight font-medium sm:text-3xl">Get your instruments certified</h2>
+            <p className="mt-3 text-ink-2">Register once, apply online and track every step, from inspection to a certificate your customers can check.</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
             <Button asChild size="lg">
               <Link to="/sign-up">
                 Create a merchant account <ArrowRight />

@@ -12,7 +12,7 @@ export function PublicLayout() {
   const { session } = useAuth();
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-canvas/75 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line bg-canvas">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
           <Logo />
           <nav aria-label="Site" className="flex items-center gap-1 sm:gap-2">
@@ -30,9 +30,14 @@ export function PublicLayout() {
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
             ) : (
-              <Button asChild size="sm" variant="secondary">
-                <Link to="/sign-in">Sign in</Link>
-              </Button>
+              <>
+                <Link to="/sign-in" className="rounded-md px-3 py-1.5 text-[13px] font-medium text-ink-2 transition-colors hover:text-ink">
+                  Sign in
+                </Link>
+                <Button asChild size="sm">
+                  <Link to="/sign-up">Register</Link>
+                </Button>
+              </>
             )}
           </nav>
         </div>

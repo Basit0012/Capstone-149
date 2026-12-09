@@ -39,8 +39,8 @@ export function VerifyPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-8">
-      <p className="text-[13px] font-medium text-brand">Public register</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Verify a certificate</h1>
+      <p className="text-sm text-ink-3">Public register</p>
+      <h1 className="mt-2 text-3xl font-medium tracking-[-0.02em] sm:text-4xl">Verify a certificate</h1>
       <p className="mt-3 text-ink-2">
         The result is checked live against the MetriVerify register and the certificate’s digital signature.
       </p>
@@ -51,7 +51,7 @@ export function VerifyPage() {
         {check.data && <Result data={check.data} />}
 
         <Card className="p-6">
-          <h2 className="mb-1 font-semibold tracking-tight">{ready ? 'Check another certificate' : 'Enter the certificate details'}</h2>
+          <h2 className="mb-1 font-medium">{ready ? 'Check another certificate' : 'Enter the certificate details'}</h2>
           <p className="mb-5 text-[13px] text-ink-3">
             Both numbers are needed, so certificates cannot be looked up by number alone. Scanning the QR code fills them in for you.
           </p>
@@ -73,7 +73,7 @@ function Result({ data }: { data: PublicVerification }) {
           <Icon className="size-6" aria-hidden />
         </span>
         <div>
-          <p className={cn('text-2xl font-semibold tracking-tight', l.text)} data-testid="verify-result">
+          <p className={cn('text-2xl font-medium', l.text)} data-testid="verify-result">
             {VERIFY_RESULT_LABEL[data.result]}
           </p>
           <p className="mt-1 text-sm text-ink-2">{data.message}</p>

@@ -1,84 +1,94 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
 /* `dark:` utilities follow the .dark class on <html> (set by lib/theme.tsx). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
  * MetriVerify design tokens.
- * Neutral zinc surfaces, one indigo accent, and status colours that are only
- * ever used for status. Every component reads these names, so the light and
- * dark themes below are the whole theming story.
+ * Direction: official, exact, plain-spoken. The world is the weights and
+ * measures office: stamped paper, brass test weights, ink. Surfaces are warm
+ * greys that stay neutral, the one accent is brass, and status colours are
+ * only ever used for status. Certificate and serial numbers are set in Plex
+ * Mono, like a stamped serial.
  *
- *   brand        accent for text, icons, focus rings and active states
- *   brand-solid  filled backgrounds behind white text (buttons, chips)
+ *   brand        accent for text, icons, focus rings and the selection
+ *   brand-solid  the primary button fill; text on it uses on-brand
  *   brand-soft   tinted background; pair with brand-ink text
+ *
+ * Redesign pass follows unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
  */
 @theme {
-  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
 
-  --color-canvas: #fafafa;
+  --color-canvas: #f8f7f4;
   --color-surface: #ffffff;
-  --color-subtle: #f4f4f5;
-  --color-line: #e4e4e7;
-  --color-line-strong: #d4d4d8;
-  --color-ink: #09090b;
-  --color-ink-2: #3f3f46;
-  --color-ink-3: #71717a;
+  --color-subtle: #f1efeb;
+  --color-line: #e6e3dd;
+  --color-line-strong: #d5d1c9;
+  --color-ink: #1c1a17;
+  --color-ink-2: #57524a;
+  --color-ink-3: #736d64;
 
-  --color-brand: #4f46e5;
-  --color-brand-solid: #4f46e5;
-  --color-brand-solid-hover: #4338ca;
-  --color-brand-hover: #4338ca;
-  --color-brand-soft: #eef2ff;
-  --color-brand-ink: #3730a3;
+  --color-brand: #8a5a12;
+  --color-brand-solid: #8a5a12;
+  --color-brand-solid-hover: #74490c;
+  --color-brand-hover: #74490c;
+  --color-brand-soft: #f5ecdc;
+  --color-brand-ink: #6b450b;
+  --color-on-brand: #ffffff;
 
   --color-ok: #15803d;
-  --color-ok-soft: #f0fdf4;
-  --color-warn: #a16207;
-  --color-warn-soft: #fefce8;
+  --color-ok-soft: #eef7f0;
+  --color-warn: #b4430b;
+  --color-warn-soft: #fcf1e8;
   --color-bad: #b91c1c;
-  --color-bad-soft: #fef2f2;
+  --color-bad-soft: #fcefee;
   --color-info: #1d4ed8;
-  --color-info-soft: #eff6ff;
+  --color-info-soft: #eef3fd;
 
   --radius-card: 0.75rem;
-  --shadow-card: 0 1px 2px rgb(9 9 11 / 0.04);
-  --shadow-pop: 0 12px 32px -12px rgb(9 9 11 / 0.22), 0 2px 6px rgb(9 9 11 / 0.06);
+  --shadow-card: 0 1px 2px rgb(28 26 23 / 0.04);
+  --shadow-pop: 0 8px 24px rgb(28 26 23 / 0.08), 0 1px 2px rgb(28 26 23 / 0.05);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark theme: same names, new values. */
+/* Dark theme: same names, new values. Depth comes from surface steps. */
 .dark {
   color-scheme: dark;
 
-  --color-canvas: #09090b;
-  --color-surface: #111113;
-  --color-subtle: #1c1c20;
-  --color-line: #27272a;
-  --color-line-strong: #3f3f46;
-  --color-ink: #fafafa;
-  --color-ink-2: #d4d4d8;
-  --color-ink-3: #a1a1aa;
+  --color-canvas: #141413;
+  --color-surface: #1a1918;
+  --color-subtle: #242321;
+  --color-line: #2e2c29;
+  --color-line-strong: #3d3a36;
+  --color-ink: #eeebe5;
+  --color-ink-2: #b0aaa0;
+  --color-ink-3: #8e887e;
 
-  --color-brand: #818cf8;
-  --color-brand-solid: #4f46e5;
-  --color-brand-solid-hover: #5b54ee;
-  --color-brand-hover: #a5b4fc;
-  --color-brand-soft: rgb(99 102 241 / 0.14);
-  --color-brand-ink: #c7d2fe;
+  --color-brand: #d7a54c;
+  --color-brand-solid: #eeebe5;
+  --color-brand-solid-hover: #ffffff;
+  --color-brand-hover: #e8c27c;
+  --color-brand-soft: rgb(215 165 76 / 0.12);
+  --color-brand-ink: #e8c27c;
+  --color-on-brand: #1a1918;
 
-  --color-ok: #4ade80;
-  --color-ok-soft: rgb(34 197 94 / 0.12);
-  --color-warn: #facc15;
-  --color-warn-soft: rgb(234 179 8 / 0.12);
-  --color-bad: #f87171;
-  --color-bad-soft: rgb(239 68 68 / 0.12);
-  --color-info: #60a5fa;
-  --color-info-soft: rgb(59 130 246 / 0.12);
+  --color-ok: #4cc38a;
+  --color-ok-soft: rgb(76 195 138 / 0.1);
+  --color-warn: #f0954a;
+  --color-warn-soft: rgb(240 149 74 / 0.1);
+  --color-bad: #e5484d;
+  --color-bad-soft: rgb(229 72 77 / 0.1);
+  --color-info: #6ea8fe;
+  --color-info-soft: rgb(110 168 254 / 0.1);
 
-  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.02);
-  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
+  --shadow-card: none;
+  --shadow-pop: 0 16px 40px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(238 235 229 / 0.06);
 }
 
 @layer base {
@@ -86,7 +96,6 @@
     color-scheme: light;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    font-feature-settings: 'cv11', 'ss01';
   }
   html.dark {
     color-scheme: dark;
@@ -104,14 +113,6 @@
   select {
     color-scheme: inherit;
   }
-}
-
-/* Faint grid used behind hero sections. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-line) 70%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 70%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
 }
 
 @media (prefers-reduced-motion: reduce) {

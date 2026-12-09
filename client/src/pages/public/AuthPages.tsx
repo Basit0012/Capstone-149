@@ -12,12 +12,10 @@ import { supabase } from '@/lib/supabase';
 
 function AuthCard({ title, description, children, footer }: { title: string; description?: string; children: ReactNode; footer?: ReactNode }) {
   return (
-    <div className="relative isolate flex min-h-[calc(100dvh-8rem)] items-center justify-center overflow-hidden px-4 py-14">
-      <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_50%_50%_at_50%_40%,#000_30%,transparent_100%)]" />
-      <div className="absolute top-1/4 left-1/2 -z-10 h-72 w-[32rem] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-3xl" />
+    <div className="flex min-h-[calc(100dvh-8rem)] items-center justify-center px-4 py-16">
       <div className="w-full max-w-[400px]">
-        <Card className="p-7 shadow-pop sm:p-8">
-          <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
+        <Card className="p-8">
+          <h1 className="text-xl font-medium">{title}</h1>
           {description && <p className="mt-1.5 text-[13px] text-ink-3">{description}</p>}
           <div className="mt-6">{children}</div>
         </Card>

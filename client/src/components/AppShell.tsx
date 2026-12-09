@@ -97,7 +97,7 @@ function SideNav({ groups, onNavigate }: { groups: NavItem[][]; onNavigate?: () 
                 <Icon className="size-4 shrink-0 transition-colors" aria-hidden />
                 <span className="flex-1 truncate">{label}</span>
                 {!!badge && (
-                  <span className="min-w-5 rounded-md bg-brand-solid px-1.5 text-center text-[11px] leading-5 font-semibold text-white" aria-label={`${badge} unread`}>
+                  <span className="min-w-5 rounded-md bg-brand-soft px-1.5 text-center font-mono text-[11px] leading-5 font-medium text-brand-ink tabular-nums" aria-label={`${badge} unread`}>
                     {badge}
                   </span>
                 )}
@@ -116,7 +116,7 @@ function UserMenu({ profile }: { profile: Profile }) {
   return (
     <Dropdown.Root>
       <Dropdown.Trigger className="flex items-center gap-2 rounded-lg py-1 pr-2 pl-1 text-left transition-colors hover:bg-subtle data-[state=open]:bg-subtle" aria-label="Account menu">
-        <span className="grid size-7 place-items-center rounded-full bg-linear-to-br from-indigo-500 to-violet-500 text-xs font-semibold text-white">
+        <span className="grid size-7 place-items-center rounded-full bg-subtle text-xs font-medium text-ink-2 ring-1 ring-line">
           {(profile.fullName || profile.email).charAt(0).toUpperCase()}
         </span>
         <span className="hidden min-w-0 sm:block">
@@ -197,7 +197,7 @@ export function AppShell() {
       )}
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-canvas/80 px-4 backdrop-blur-md sm:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-canvas px-4 sm:px-8">
           <div className="flex items-center gap-2 lg:hidden">
             <button className="rounded-md p-1.5 hover:bg-subtle" onClick={() => setMobileOpen(true)} aria-label="Open menu">
               <Menu className="size-5" />

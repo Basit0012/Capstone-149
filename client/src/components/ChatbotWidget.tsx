@@ -71,7 +71,7 @@ export function ChatbotWidget() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-brand-solid px-4 py-2.5 text-sm font-medium text-white shadow-pop hover:bg-brand-solid-hover"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-brand-solid px-4 py-2.5 text-sm font-medium text-on-brand shadow-pop hover:bg-brand-solid-hover"
         >
           <MessageCircleQuestion className="size-4" aria-hidden />
           Help
@@ -84,7 +84,7 @@ export function ChatbotWidget() {
         >
           <header className="flex items-center justify-between border-b border-line px-4 py-3">
             <div>
-              <h2 className="text-sm font-semibold">Help assistant</h2>
+              <h2 className="text-sm font-medium">Help assistant</h2>
               <p className="text-xs text-ink-3">Answers from the MetriVerify help library</p>
             </div>
             <button onClick={() => setOpen(false)} className="rounded-md p-1 text-ink-3 hover:bg-subtle hover:text-ink" aria-label="Close help">
@@ -100,7 +100,7 @@ export function ChatbotWidget() {
             )}
             {turns.map((t) =>
               t.from === 'user' ? (
-                <p key={t.id} className="ml-8 rounded-2xl rounded-br-sm bg-brand-solid px-3 py-2 text-sm text-white">
+                <p key={t.id} className="ml-8 rounded-2xl rounded-br-sm bg-brand-solid px-3 py-2 text-sm text-on-brand">
                   {t.text}
                 </p>
               ) : t.from === 'error' ? (
@@ -143,7 +143,7 @@ export function ChatbotWidget() {
                 </div>
               )
             )}
-            {ask.isPending && <p className="mr-8 animate-pulse rounded-2xl bg-subtle px-3 py-2 text-sm text-ink-3">Looking that up…</p>}
+            {ask.isPending && <p className="mr-8 rounded-2xl bg-subtle px-3 py-2 text-sm text-ink-3">Looking that up…</p>}
           </div>
 
           {suggestions.length > 0 && (
@@ -176,7 +176,7 @@ export function ChatbotWidget() {
             <button
               type="submit"
               disabled={!input.trim() || ask.isPending}
-              className={cn('grid size-9 place-items-center rounded-lg bg-brand-solid text-white hover:bg-brand-solid-hover disabled:opacity-40')}
+              className={cn('grid size-9 place-items-center rounded-lg bg-brand-solid text-on-brand hover:bg-brand-solid-hover disabled:opacity-40')}
               aria-label="Send"
             >
               <SendHorizontal className="size-4" />

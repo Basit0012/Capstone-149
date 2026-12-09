@@ -150,7 +150,7 @@ function ReadOnly({ view, form }: { view: InspectionView; form: InspectionForm }
         <CardBody className="space-y-5">
           <DetailList items={[['Inspection date', formatDate(i.inspectionDate)], ['Submitted', formatDateTime(i.submittedAt)]]} />
           <div>
-            <h3 className="mb-2 text-sm font-semibold">Checklist</h3>
+            <h3 className="mb-2 text-sm font-medium">Checklist</h3>
             <ul className="divide-y divide-line rounded-lg border border-line">
               {form.checklist.map((c) => (
                 <li key={c.key} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
@@ -165,7 +165,7 @@ function ReadOnly({ view, form }: { view: InspectionView; form: InspectionForm }
           <DetailList items={form.observations.map((o) => [o.label, i.observations[o.key] || '—'] as [string, string])} />
           {i.remarks && (
             <div>
-              <h3 className="mb-1 text-sm font-semibold">Remarks</h3>
+              <h3 className="mb-1 text-sm font-medium">Remarks</h3>
               <p className="text-sm text-ink-2">{i.remarks}</p>
             </div>
           )}
@@ -340,7 +340,7 @@ export function InspectionPage() {
           </Alert>
         )}
 
-        <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-line bg-canvas/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-card sm:border">
+        <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-line bg-canvas px-4 py-3 sm:mx-0 sm:rounded-card sm:border">
           <Button type="button" variant="secondary" loading={save.isPending} onClick={form.handleSubmit((d) => save.mutate(d))}>
             <Save /> Save draft
           </Button>
