@@ -22,7 +22,11 @@ export function errorHandler(logger: Logger): ErrorRequestHandler {
 
     if (appError.status >= 500) {
       logger.error(
-        { requestId: req.requestId, err: err instanceof Error ? { name: err.name, message: err.message, stack: err.stack } : err },
+        {
+          requestId: req.requestId,
+          err: err instanceof Error ? { name: err.name, message: err.message, stack: err.stack } : err,
+          dbError: err instanceof Error ? (err as Error & { cause?: unknown }).cause : undefined,
+        },
         'request failed'
       );
     }

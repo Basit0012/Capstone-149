@@ -77,7 +77,12 @@ export function fromDatabaseError(err: PostgrestLikeError): AppError {
       return new AppError('VALIDATION_FAILED', 'The submitted data is invalid');
     case '42501':
       return new AppError('FORBIDDEN', 'Operation not permitted');
-    default:
-      return new AppError('INTERNAL', 'Unexpected database error', undefined);
+    default: {
+      // The original database error is kept for the server log only; the
+      // client still gets a generic message.
+      const e = new AppError('INTERNAL', 'Unexpected database error', undefined);
+      (e as Error & { cause?: unknown }).cause = { code: err.code, message: err.message, details: err.details, hint: err.hint };
+      return e;
+    }
   }
 }

@@ -18,7 +18,7 @@ const SELECT = `
   signature, key_id, pdf_path, instrument_snapshot, revoked_at, revoked_reason, created_at,
   owner:profiles!certificates_owner_id_fkey(id, full_name, organization),
   issuer:profiles!certificates_issued_by_fkey(id, full_name),
-  superseded:certificates!certificates_superseded_by_fkey(id, certificate_number),
+  superseded:certificates!superseded_by(id, certificate_number),
   application:applications(jurisdiction:jurisdictions(id, code, name))`;
 
 function toRow(r: Row): CertificateRow {
