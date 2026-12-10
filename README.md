@@ -157,6 +157,8 @@ Application statuses: `SUBMITTED → ASSIGNED → INSPECTED → APPROVED → CER
 | Secrets | Only on the server (Render environment). The browser gets the public Supabase URL and publishable key only. `.env` files are git-ignored. |
 | Input | Every request body, query and parameter is validated with Zod. |
 | Abuse | Rate limiting, Helmet security headers, strict CORS allow-list. |
+| Browser attacks | Content-Security-Policy on the site (scripts only from the site itself; network calls only to the API and Supabase), no inline scripts, clickjacking blocked, HSTS. |
+| Dependencies | `npm audit` reports 0 known vulnerabilities in every package folder, including `legacy/`. |
 | Sign-in redirects | Only same-site paths are accepted (no open redirects). |
 | Files | Private buckets, one-time upload URLs, file-signature and size checks. |
 
